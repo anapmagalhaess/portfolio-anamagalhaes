@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ana Magalhães — Portfólio</title>
+  <link rel="icon" type="image/png" href="assets/images/caricatura-ana.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Lobster&family=Nunito:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/profile-support.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__fill"></span>
+  </div>
+  <svg class="svg-sprites" width="0" height="0" aria-hidden="true">
+    <defs>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path d="M12 0c.9 6.6 4.8 10.5 12 12-7.2 1.5-11.1 5.4-12 12-.9-6.6-4.8-10.5-12-12C7.200 10.500 11.100 6.600 12 0z" fill="currentColor"/>
+      </symbol>
+      <symbol id="flower" viewBox="0 0 48 48">
+        <g fill="currentColor">
+          <circle cx="24" cy="13" r="8.5"/>
+          <circle cx="34.5" cy="20.6" r="8.5"/>
+          <circle cx="30.5" cy="32.9" r="8.5"/>
+          <circle cx="17.5" cy="32.9" r="8.5"/>
+          <circle cx="13.5" cy="20.6" r="8.5"/>
+          <circle cx="24" cy="24" r="9"/>
+        </g>
+      </symbol>
+      <symbol id="kitty" viewBox="0 0 100 100">
+        <path d="M20 44 22 12 48 32zM80 44 78 12 52 32z" fill="#F8D9C4"/>
+        <path d="M26 36 27 20 40 31zM74 36 73 20 60 31z" fill="#F4A6B8"/>
+        <ellipse cx="50" cy="58" rx="35" ry="29" fill="#F8D9C4"/>
+        <path d="M50 32v8M42 34l2 7M58 34l-2 7" stroke="#E5B79A" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="37" cy="57" rx="4.5" ry="6" fill="#3E2723"/>
+        <ellipse cx="63" cy="57" rx="4.5" ry="6" fill="#3E2723"/>
+        <circle cx="38.6" cy="54.6" r="1.6" fill="#fff"/>
+        <circle cx="64.6" cy="54.6" r="1.6" fill="#fff"/>
+        <circle cx="26" cy="67" r="6" fill="#F4A6B8" opacity=".6"/>
+        <circle cx="74" cy="67" r="6" fill="#F4A6B8" opacity=".6"/>
+        <path d="M46 65h8l-4 4.5z" fill="#E36887"/>
+        <path d="M50 69.500v3M50 72.500q-4 4-8 1M50 72.500q4 4 8 1" fill="none" stroke="#3E2723" stroke-width="2" stroke-linecap="round"/>
+        <path d="M14 60 4 58M14 66 5 70M86 60 96 58M86 66 95 70" stroke="#3E2723" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="berry" viewBox="0 0 100 100">
+        <path d="M50 94C20 80 8 54 16 40 24 27 40 31 50 35 60 31 76 27 84 40 92 54 80 80 50 94z" fill="#E36887"/>
+        <g fill="#F3D98F">
+          <ellipse cx="34" cy="50" rx="2.4" ry="3.4"/>
+          <ellipse cx="50" cy="46" rx="2.4" ry="3.4"/>
+          <ellipse cx="66" cy="50" rx="2.4" ry="3.4"/>
+          <ellipse cx="42" cy="62" rx="2.4" ry="3.4"/>
+          <ellipse cx="58" cy="62" rx="2.4" ry="3.4"/>
+          <ellipse cx="26" cy="62" rx="2.4" ry="3.4"/>
+          <ellipse cx="74" cy="62" rx="2.4" ry="3.4"/>
+          <ellipse cx="50" cy="76" rx="2.4" ry="3.4"/>
+        </g>
+        <path d="M50 38 36 26 45 30 42 14 50 26 58 14 55 30 64 26z" fill="#7FB58A"/>
+        <path d="M50 28V12" stroke="#7FB58A" stroke-width="4" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="nav">
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="primary-navigation">
+      <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Menu</span>
+    </button>
+    <nav class="nav-links" id="primary-navigation" aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#formacao">Formação</a>
+      <a href="#certificados">Certificados</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button id="theme" type="button" aria-label="Alternar tema claro/escuro">◐</button>
+  </header>
+  <button class="nav-backdrop" id="nav-backdrop" type="button" aria-label="Fechar menu" hidden></button>
+
+  <div class="hero" id="inicio">
+    <div class="grid"></div>
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <svg class="deco deco-hero-1"><use href="#star"/></svg>
+    <svg class="deco deco-hero-2"><use href="#star"/></svg>
+    <svg class="deco deco-hero-3"><use href="#star"/></svg>
+    <svg class="deco deco-hero-4"><use href="#star"/></svg>
+    <svg class="deco deco-hero-5"><use href="#flower"/></svg>
+    <svg class="deco deco-hero-6"><use href="#flower"/></svg>
+    <span class="dot dot-hero-1"></span>
+    <span class="dot dot-hero-2"></span>
+    <span class="dot dot-hero-3"></span>
+    <span class="dot dot-hero-4"></span>
+    <span class="dot dot-hero-5"></span>
+
+    <div class="hero-content">
+      <div class="avatar">
+        <span class="avatar-blob" aria-hidden="true"></span>
+        <img src="assets/images/caricatura-ana.png" alt="Caricatura de Ana Magalhães">
+      </div>
+      <h1>Ana <em>Magalhães</em></h1>
+      <div class="role"><b>desenvolvedora full stack</b> &amp; <b>designer</b></div>
+      <a class="scroll" href="#sobre">↓ conheça mais</a>
+    </div>
+  </div>
+
+  <section id="sobre">
+    <div class="dots"></div>
+    <div class="orb orb-sobre"></div>
+    <svg class="deco deco-sobre-1"><use href="#star"/></svg>
+    <div class="wrap about">
+      <svg class="stk stk-kitty" viewBox="0 0 100 100" aria-hidden="true"><use href="#kitty"/></svg>
+      <svg class="stk hm stk-berry-1" viewBox="0 0 100 100" aria-hidden="true"><use href="#berry"/></svg>
+      <svg class="stk hm stk-berry-2" viewBox="0 0 100 100" aria-hidden="true"><use href="#berry"/></svg>
+      <svg class="stk stk-flower-1" viewBox="0 0 48 48" aria-hidden="true"><use href="#flower"/></svg>
+      <svg class="stk hm stk-flower-2" viewBox="0 0 48 48" aria-hidden="true"><use href="#flower"/></svg>
+      <svg class="stk hm stk-star-1" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+      <svg class="stk stk-star-2" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+      <div>
+        <div class="tag"><svg width="16" height="16"><use href="#star"/></svg> sobre mim</div>
+        <h2>Oi, eu sou a Ana!</h2>
+        <p>Sou estudante de Análise e Desenvolvimento de Sistemas na FIAP, apaixonada por tecnologia, criatividade e por transformar ideias em soluções funcionais.
+        <br>
+        <br>
+        Minha trajetória une desenvolvimento, design e UI/UX, buscando criar experiências digitais bonitas, intuitivas e eficientes. Nos projetos da faculdade, também atuo como QA, ajudando a encontrar bugs, propor melhorias e organizar o trabalho do time.
+        <br>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/anaclmagalhaes" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn
+          </a>
+          <a href="https://github.com/anapmagalhaess" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub
+          </a>
+        </div>
+        <div class="card card-spaced">
+          <h3>Skills e ferramentas</h3>
+          <div class="chips">
+            <span class="chip">UX</span>
+            <span class="chip y">UI</span>
+            <span class="chip">Front-end</span>
+            <span class="chip y">Back-end</span>
+            <span class="chip">QA</span>
+            <span class="chip y">Design digital</span>
+            <span class="chip">Unity</span>
+            <span class="chip y">Dados</span>
+            <span class="chip">IA</span>
+            <span class="chip y">Git</span>
+            <span class="chip">Power BI</span>
+            <span class="chip y">Excel</span>
+            <span class="chip">Figma</span>
+            <span class="chip y">Trello</span>
+            <span class="chip">Photoshop</span>
+            <span class="chip y">Maya</span>
+            <span class="chip">Canva</span>
+            <span class="chip y">HTML5</span>
+            <span class="chip">CSS</span>
+            <span class="chip y">JavaScript</span>
+            <span class="chip">TypeScript</span>
+            <span class="chip y">React</span>
+            <span class="chip">Vite</span>
+            <span class="chip y">Tailwind CSS</span>
+            <span class="chip">Java</span>
+            <span class="chip y">Python</span>
+            <span class="chip">C#</span>
+            <span class="chip y">Node.js</span>
+            <span class="chip">MySQL</span>
+            <span class="chip y">GitHub</span>
+            <span class="chip">Telegram Bot</span>
+            <span class="chip y">Notion</span>
+          </div>
+        </div>
+        <div class="card card-spaced">
+          <h3>Soft skills</h3>
+          <div class="chips">
+            <span class="chip">Organização</span>
+            <span class="chip y">Responsabilidade</span>
+            <span class="chip">Atenção aos detalhes</span>
+            <span class="chip y">Facilidade de aprendizado</span>
+            <span class="chip">Adaptação a novas ferramentas</span>
+            <span class="chip y">Comunicação clara</span>
+            <span class="chip">Trabalho colaborativo</span>
+            <span class="chip y">Proatividade</span>
+            <span class="chip">Curiosidade por tecnologia e inovação</span>
+            <span class="chip y">Resolução de problemas</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+      <figure class="polaroid">
+        <svg class="clip" viewBox="0 0 40 90" fill="none" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 42V70a8 8 0 0 0 16 0V20a12 12 0 0 0-24 0V62a4 4 0 0 0 8 0V30" stroke="#3E2723" stroke-width="7"/>
+          <path d="M12 42V70a8 8 0 0 0 16 0V20a12 12 0 0 0-24 0V62a4 4 0 0 0 8 0V30" stroke="#F3D98F" stroke-width="3.4"/>
+        </svg>
+        <div class="photo"><img src="assets/images/ana-polaroid.jfif" alt="Ana Magalhães em uma selfie no espelho"></div>
+        <figcaption>ana ✦</figcaption>
+      </figure>
+      <aside class="profile-support" aria-labelledby="profile-support-title">
+        <div class="support-intro">
+          <span class="support-heart" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/></svg>
+          </span>
+          <span>
+            <h3 id="profile-support-title">Envie um pouquinho de amor</h3>
+            <p>Se gostou de conhecer meu trabalho, deixe uma estrelinha !</p>
+          </span>
+        </div>
+        <div class="support-action">
+          <button class="support-button" id="profile-support-button" type="button" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.7 6.1 6.6.6-5 4.3 1.5 6.4-5.8-3.4-5.8 3.4 1.5-6.4-5-4.3 6.6-.6z"/></svg>
+            <span class="support-button-label">Deixe uma estrelinha</span>
+            <span class="support-count" id="profile-support-count" aria-live="polite">…</span>
+          </button>
+          <span class="support-message" id="profile-support-message" role="status" aria-live="polite">Deixe uma estrelinha por aqui ♡</span>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <section id="formacao" class="check">
+    <svg class="deco deco-formacao-1"><use href="#star"/></svg>
+    <svg class="deco deco-formacao-2"><use href="#star"/></svg>
+    <svg class="deco deco-formacao-3"><use href="#flower"/></svg>
+    <span class="dot dot-formacao-1"></span>
+    <span class="dot dot-formacao-2"></span>
+    <svg class="deco deco-formacao-4"><use href="#flower"/></svg>
+    <div class="wrap">
+      <div class="paper">
+        <div class="tag"><svg width="16" height="16"><use href="#star"/></svg> formação</div>
+        <h2>Minha trajetória</h2>
+        <div class="timeline">
+          <div class="item">
+            <small>2020 – Atualmente</small>
+            <h3> Design Gráfico</h3>
+            <p>Criação de peças visuais para mídias sociais, banners e projetos digitais, explorando composição, identidade visual e comunicação gráfica.</p>
+            <div class="chips">
+              <span class="chip">Photoshop</span>
+              <span class="chip y">Canva</span>
+              <span class="chip">Figma</span>
+              <span class="chip y">UI</span>
+            </div>
+          </div>
+          <div class="item">
+            <small>FIAP</small>
+            <h3>Game Development <span class="badge">inconcluída</span></h3>
+            <p>Experiência na criação de jogos de plataforma, prototipação de interfaces e sites, roteirização e modelagem 3D, unindo criatividade e desenvolvimento.</p>
+            <div class="chips">
+              <span class="chip">Game Design</span>
+              <span class="chip y">Roteirização</span>
+              <span class="chip">Modelagem 3D</span>
+              <span class="chip y">Design digital</span>
+              <span class="chip">Programação de jogos</span>
+              <span class="chip y">Unity</span>
+            </div>
+          </div>
+          <div class="item">
+            <small>FIAP</small>
+            <h3>Análise e Desenvolvimento de Sistemas <span class="badge go">em andamento</span></h3>
+            <p>Desenvolvimento de projetos acadêmicos envolvendo modelagem e manipulação de dados, aplicações web, integração de sistemas, chatbots e soluções com Machine Learning.</p>
+            <div class="chips">
+              <span class="chip">Java</span>
+              <span class="chip y">Python</span>
+              <span class="chip">Dados</span>
+              <span class="chip y">Modelos de negócio</span>
+              <span class="chip">Front-end</span>
+              <span class="chip y">Chatbot</span>
+              <span class="chip">Machine learning</span>
+              <span class="chip y">QA</span>
+            </div>
+          </div>
+          <div class="item">
+            <small>Atualmente</small>
+            <h3>No dia a dia</h3>
+            <p>Atuação entre desenvolvimento e design, participando da idealização de projetos e jogos, criação de interfaces, desenvolvimento web e back-end, sempre buscando unir funcionalidade e experiência do usuário.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificados">
+    <div class="orb orb-cert"></div>
+    <svg class="deco deco-cert-1"><use href="#star"/></svg>
+    <svg class="deco deco-cert-2"><use href="#flower"/></svg>
+    <svg class="deco deco-cert-3"><use href="#flower"/></svg>
+    <div class="wrap">
+      <div class="tag"><svg width="16" height="16"><use href="#star"/></svg> certificados</div>
+      <h2>Certificados</h2>
+      <p class="section-subtitle">Clique em um certificado para abrir o original.</p>
+      <div class="certs">
+        <div class="cert">
+          <button type="button" class="zoom" aria-label="Ampliar o certificado: de Qualificação Profissional em Análise de Sistemas e Prototipação Web, da FIAP, com o selo ouro">
+            <img class="thumb" loading="lazy" alt="Prévia do certificado de Qualificação Profissional em Análise de Sistemas e Prototipação Web, da FIAP, com o selo ouro" src="assets/certificates/cert-fiap-qualificacao-analise-sistemas.jpg">
+            <span class="zoomhint">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm1-6H9v1.5H7.5V11H9v1.5h1.5V11H12V9.5h-1.5z"/></svg>ampliar
+            </span>
+          </button>
+          <h3>Qualificação Profissional em Análise de Sistemas e Prototipação Web</h3>
+          <div class="tags">
+            <span class="by">FIAP</span>
+            <span class="badge">Selo Ouro</span>
+            <span class="meta">Emitida em jun. de 2026</span>
+          </div>
+          <a class="go" href="https://www.fiap.com.br/consultadocumento" target="_blank" rel="noopener noreferrer">abrir certificado ↗</a>
+          <button type="button" class="code" data-code="998A6DC0" aria-label="Copiar o código da credencial 998A6DC0" title="Clique para copiar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+            <span><small>Código da credencial</small><b>998A6DC0</b></span>
+          </button>
+        </div>
+
+        <div class="cert">
+          <button type="button" class="zoom" aria-label="Ampliar o certificado: da trilha Figma, da Alura">
+            <img class="thumb" loading="lazy" alt="Prévia do certificado da trilha Figma, da Alura" src="assets/certificates/cert-alura-figma.jpg">
+            <span class="zoomhint">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm1-6H9v1.5H7.5V11H9v1.5h1.5V11H12V9.5h-1.5z"/></svg>ampliar
+            </span>
+          </button>
+          <h3>Figma</h3>
+          <div class="tags">
+            <span class="by">Alura</span>
+            <span class="meta">Emitida em mai. de 2026</span>
+          </div>
+          <a class="go" href="https://cursos.alura.com.br/degree/certificate/9c176264-9cd5-4262-8e0a-c06cb6cdc0cc?lang" target="_blank" rel="noopener noreferrer">abrir certificado ↗</a>
+          <button type="button" class="code" data-code="9c176264-9cd5-4262-8e0a-c06cb6cdc0cc" aria-label="Copiar o código da credencial 9c176264-9cd5-4262-8e0a-c06cb6cdc0cc" title="Clique para copiar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+            <span><small>Código da credencial</small><b>9c176264-9cd5-4262-8e0a-c06cb6cdc0cc</b></span>
+          </button>
+        </div>
+
+        <div class="cert">
+          <button type="button" class="zoom" aria-label="Ampliar o certificado: Python Development, da FIAP">
+            <img class="thumb" loading="lazy" alt="Prévia do certificado Python Development, da FIAP" src="assets/certificates/cert-fiap-python-development.jpg">
+            <span class="zoomhint">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm1-6H9v1.5H7.5V11H9v1.5h1.5V11H12V9.5h-1.5z"/></svg>ampliar
+            </span>
+          </button>
+          <h3>Python Development</h3>
+          <div class="tags">
+            <span class="by">FIAP</span>
+            <span class="meta">Emitida em mai. de 2026</span>
+          </div>
+          <a class="go" href="https://on.fiap.com.br/local/nanocourses/gerar_certificado.php?chave=685fca934776539e87ef216792c095c5&amp;action=view" target="_blank" rel="noopener noreferrer">abrir certificado ↗</a>
+          <button type="button" class="code" data-code="685fca934776539e87ef216792c095c5" aria-label="Copiar o código da credencial 685fca934776539e87ef216792c095c5" title="Clique para copiar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+            <span><small>Código da credencial</small><b>685fca934776539e87ef216792c095c5</b></span>
+          </button>
+        </div>
+
+        <div class="cert">
+          <button type="button" class="zoom" aria-label="Ampliar o certificado: Front End, da FIAP">
+            <img class="thumb" loading="lazy" alt="Prévia do certificado Front End, da FIAP" src="assets/certificates/cert-fiap-front-end.jpg">
+            <span class="zoomhint">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm1-6H9v1.5H7.5V11H9v1.5h1.5V11H12V9.5h-1.5z"/></svg>ampliar
+            </span>
+          </button>
+          <h3>Front End</h3>
+          <div class="tags">
+            <span class="by">FIAP</span>
+            <span class="meta">Emitida em abr. de 2026</span>
+          </div>
+          <a class="go" href="https://on.fiap.com.br/local/nanocourses/gerar_certificado.php?chave=226ab1b564bae6d35334079d1f8b33fa&amp;action=view" target="_blank" rel="noopener noreferrer">abrir certificado ↗</a>
+          <button type="button" class="code" data-code="226ab1b564bae6d35334079d1f8b33fa" aria-label="Copiar o código da credencial 226ab1b564bae6d35334079d1f8b33fa" title="Clique para copiar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+            <span><small>Código da credencial</small><b>226ab1b564bae6d35334079d1f8b33fa</b></span>
+          </button>
+        </div>
+
+        <div class="cert">
+          <button type="button" class="zoom" aria-label="Ampliar o certificado: de Lógica de programação com JavaScript, da Alura">
+            <img class="thumb" loading="lazy" alt="Prévia do certificado de Lógica de programação com JavaScript, da Alura" src="assets/certificates/cert-alura-logica-js.jpg">
+            <span class="zoomhint">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm1-6H9v1.5H7.5V11H9v1.5h1.5V11H12V9.5h-1.5z"/></svg>ampliar
+            </span>
+          </button>
+          <h3>Lógica de programação: mergulhe em programação com JavaScript</h3>
+          <div class="tags">
+            <span class="by">Alura</span>
+            <span class="meta">Emitida em mar. de 2026</span>
+          </div>
+          <a class="go" href="https://cursos.alura.com.br/certificate/67d165c4-ab0f-4355-a3d0-17122a1da4f3?lang" target="_blank" rel="noopener noreferrer">abrir certificado ↗</a>
+          <button type="button" class="code" data-code="67d165c4-ab0f-4355-a3d0-17122a1da4f3" aria-label="Copiar o código da credencial 67d165c4-ab0f-4355-a3d0-17122a1da4f3" title="Clique para copiar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+            <span><small>Código da credencial</small><b>67d165c4-ab0f-4355-a3d0-17122a1da4f3</b></span>
+          </button>
+        </div>
+
+        <div class="cert">
+          <button type="button" class="zoom" aria-label="Ampliar o certificado: Acessibilidade em UX: desvendando a WCAG, da Alura">
+            <img class="thumb" loading="lazy" alt="Prévia do certificado Acessibilidade em UX: desvendando a WCAG, da Alura" src="assets/certificates/cert-alura-acessibilidade-wcag.jpg">
+            <span class="zoomhint">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm1-6H9v1.5H7.5V11H9v1.5h1.5V11H12V9.5h-1.5z"/></svg>ampliar
+            </span>
+          </button>
+          <h3>Acessibilidade em UX: desvendando a WCAG</h3>
+          <div class="tags">
+            <span class="by">Alura</span>
+            <span class="meta">Emitida em dez. de 2026</span>
+          </div>
+          <a class="go" href="https://cursos.alura.com.br/certificate/anaclmagalhaes/acessibilidade-ux-desvendando-wcag" target="_blank" rel="noopener noreferrer">abrir certificado ↗</a>
+          <button type="button" class="code" data-code="17f88111-cee9-4fa4-9450-56ba02206468" aria-label="Copiar o código da credencial 17f88111-cee9-4fa4-9450-56ba02206468" title="Clique para copiar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+            <span><small>Código da credencial</small><b>17f88111-cee9-4fa4-9450-56ba02206468</b></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos" class="soon">
+    <div class="orb orb-proj"></div>
+    <svg class="deco deco-proj-1"><use href="#star"/></svg>
+    <svg class="deco deco-proj-2"><use href="#star"/></svg>
+    <div class="wrap">
+      <div class="tag"><svg width="16" height="16"><use href="#star"/></svg> projetos</div>
+      <h2>Meus projetos</h2>
+      <p>Visite os projetos e conheça um pouco mais do meu trabalho.</p>
+      <div class="projs">
+        <article class="proj">
+          <div class="bar"><i></i><i></i><i></i><em>argos-front-six.vercel.app</em></div>
+          <a class="shot shot-argos" href="https://argos-front-six.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o projeto Argos">
+            <b class="shot-label">ARGOS</b>
+            <div class="shot-argos-title">De olho na sua roça</div>
+            <div class="shot-argos-desc">Avisos de clima e pragas em linguagem simples para o pequeno produtor.</div>
+            <span class="shot-argos-pill">Aviso que chega antes do problema</span>
+            <img loading="lazy" alt="Prévia ao vivo do site Argos" src="https://api.microlink.io/?url=https%3A%2F%2Fargos-front-six.vercel.app%2F&amp;screenshot=true&amp;meta=false&amp;embed=screenshot.url&amp;viewport.width=1600&amp;viewport.height=1000">
+          </a>
+          <h3>Argos <span class="badge">Global Solution</span></h3>
+          <p>O <strong>Argos</strong> é um copiloto digital para pequenos produtores rurais, que reúne informações de clima, lavouras e pragas em uma interface clara e fácil de consultar.</p>
+          <p>A plataforma oferece mapa de culturas, guia visual de pragas e cadastro de propriedades. Também integra uma API REST Java para acompanhar dados da roça na área <strong>Hoje</strong>.</p>
+          <a class="visit" href="https://argos-front-six.vercel.app/" target="_blank" rel="noopener noreferrer">visitar site ↗</a>
+        </article>
+
+        <article class="proj">
+          <div class="bar"><i></i><i></i><i></i><em>projeto-sentra.vercel.app</em></div>
+          <a class="shot shot-sentra" href="https://projeto-sentra.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o projeto Sentra">
+            <b class="shot-label">SENTRA</b>
+            <div class="shot-sentra-kicker">INTELIGÊNCIA ORBITAL CONTRA INCÊNDIOS</div>
+            <div class="shot-sentra-title">RELATÓRIOS DE INCÊNDIOS AUTOMATIZADOS</div>
+            <div class="shot-sentra-stats">
+              <span class="shot-sentra-stat"><b>18</b>satélites ativos</span>
+              <span class="shot-sentra-stat"><b>43</b>áreas em risco</span>
+              <span class="shot-sentra-stat"><b>127</b>incêndios detectados</span>
+            </div>
+            <img loading="lazy" alt="Prévia ao vivo do site Sentra" src="https://api.microlink.io/?url=https%3A%2F%2Fprojeto-sentra.vercel.app%2F&amp;screenshot=true&amp;meta=false&amp;embed=screenshot.url&amp;viewport.width=1600&amp;viewport.height=1000">
+          </a>
+          <h3>Sentra <span class="badge">Global Solution</span></h3>
+          <p>O <strong>Sentra</strong> é uma solução tecnológica para monitorar incêndios florestais na Amazônia e apoiar ações de prevenção.</p>
+          <p>Com análise de dados e monitoramento inteligente, o projeto busca ajudar a identificar focos de incêndio e orientar respostas mais rápidas.</p>
+          <a class="visit" href="https://projeto-sentra.vercel.app/" target="_blank" rel="noopener noreferrer">visitar site ↗</a>
+        </article>
+
+        <article class="proj">
+          <div class="bar"><i></i><i></i><i></i><em>projeto-soulup.vercel.app</em></div>
+          <a class="shot shot-soulup" href="https://projeto-soulup.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o projeto Soul Up">
+            <b class="shot-label">SOUL UP</b>
+            <div class="shot-soulup-title">Soul Up</div>
+            <div class="shot-soulup-bar-1"></div>
+            <div class="shot-soulup-bar-2"></div>
+            <span class="shot-soulup-pill">página inicial</span>
+            <img loading="lazy" alt="Prévia ao vivo do site Soul Up" src="https://api.microlink.io/?url=https%3A%2F%2Fprojeto-soulup.vercel.app%2F&amp;screenshot=true&amp;meta=false&amp;embed=screenshot.url&amp;viewport.width=1600&amp;viewport.height=1000">
+          </a>
+          <h3>Soul Up <span class="badge go">Challenge</span></h3>
+          <p><strong>Soul Up</strong> é uma plataforma gamificada que incentiva atitudes sustentáveis e transforma ações positivas em recompensas.</p>
+          <p>O usuário participa de desafios, registra ações e acompanha sua pontuação e impacto ambiental. A solução reúne tecnologia e inteligência artificial em recursos como calculadora de impacto, ranking, perfil e validação simulada por IA.</p>
+          <a class="visit" href="https://projeto-soulup.vercel.app/" target="_blank" rel="noopener noreferrer">visitar site ↗</a>
+        </article>
+
+        <article class="proj">
+          <div class="bar"><i></i><i></i><i></i><em>github.com/anapmagalhaess/Codenames-Python</em></div>
+          <a class="shot shot-codenames" href="https://github.com/anapmagalhaess/Codenames-Python" target="_blank" rel="noopener noreferrer" aria-label="Abrir o repositório Codenames Python no GitHub">
+            <b class="shot-label">CODENAMES · PYTHON</b>
+            <div class="shot-codenames-board" aria-hidden="true">
+              <span>MARTE</span><span>PIANO</span><span>FLORESTA</span><span>LUZ</span><span>CASTELO</span>
+              <span>CHAVE</span><span>LINHA</span><span>AZUL</span><span>OLHO</span><span>VENTO</span>
+            </div>
+            <img loading="lazy" alt="Prévia do repositório Codenames Python no GitHub" src="https://api.microlink.io/?url=https%3A%2F%2Fgithub.com%2Fanapmagalhaess%2FCodenames-Python&amp;screenshot=true&amp;meta=false&amp;embed=screenshot.url&amp;viewport.width=1600&amp;viewport.height=1000">
+          </a>
+          <h3>Codenames Python</h3>
+          <p>Uma versão em Python do jogo <strong>Codenames</strong>, desenvolvida como projeto acadêmico para a disciplina <strong>Computational Thinking Using Python</strong>, na FIAP.</p>
+          <p>Executado no terminal, o jogo recria as partidas em equipes, com pistas e palpites, aplicando lógica de programação, modularização e estruturas de dados.</p>
+          <a class="visit" href="https://github.com/anapmagalhaess/Codenames-Python" target="_blank" rel="noopener noreferrer">ver repositório ↗</a>
+        </article>
+
+        <article class="proj">
+          <div class="bar"><i></i><i></i><i></i><em>github.com/anapmagalhaess/busca-pokemon</em></div>
+          <a class="shot shot-pokemon" href="https://github.com/anapmagalhaess/busca-pokemon" target="_blank" rel="noopener noreferrer" aria-label="Abrir o repositório Busca Pokémon no GitHub">
+            <b class="shot-label">BUSCA POKÉMON · JAVA</b>
+            <div class="shot-pokemon-panel" aria-hidden="true">
+              <span class="shot-pokemon-ball">●</span>
+              <span><b>POKÉMON</b><small>Informações ao seu alcance</small></span>
+              <i>BUSCAR</i>
+            </div>
+            <img loading="lazy" alt="Prévia do repositório Busca Pokémon no GitHub" src="https://api.microlink.io/?url=https%3A%2F%2Fgithub.com%2Fanapmagalhaess%2Fbusca-pokemon&amp;screenshot=true&amp;meta=false&amp;embed=screenshot.url&amp;viewport.width=1600&amp;viewport.height=1000">
+          </a>
+          <h3>Busca Pokémon</h3>
+          <p>Aplicação desenvolvida em Java com Maven, que consome a PokéAPI e apresenta informações detalhadas de Pokémon em uma interface gráfica interativa com <strong>JOptionPane</strong>.</p>
+          <a class="visit" href="https://github.com/anapmagalhaess/busca-pokemon" target="_blank" rel="noopener noreferrer">ver repositório ↗</a>
+        </article>
+      </div>
+      <a class="btn" href="#inicio">voltar ao topo ✦</a>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="orb orb-contato-1"></div>
+    <div class="orb orb-contato-2"></div>
+    <svg class="deco deco-contato-1"><use href="#star"/></svg>
+    <svg class="deco deco-contato-2"><use href="#flower"/></svg>
+    <svg class="deco deco-contato-3"><use href="#star"/></svg>
+    <div class="wrap section-center">
+      <div class="tag"><svg width="16" height="16"><use href="#star"/></svg> contato</div>
+      <h2>Vamos conversar?</h2>
+      <p class="section-subtitle">Se interessou? Me chame por algum desses meios de contato, ou baixe o meu currículo.</p>
+      <div class="card interest-card">
+        <h3>Interesse de atuação</h3>
+        <p class="interest-subtitle">Estou disposta a atuar com:</p>
+        <div class="chips chips-center">
+          <span class="chip">Design digital para mídias sociais</span>
+          <span class="chip y">Desenvolvimento de sites</span>
+          <span class="chip">Atuação em dados</span>
+          <span class="chip y">Back-end</span>
+          <span class="chip">Modelagem 3D de objetos simples</span>
+          <span class="chip y">UX Designer</span>
+        </div>
+      </div>
+      <div class="contacts">
+        <a class="contact" href="mailto:anacl.pmagalhaes@gmail.com">
+          <span class="ico">✉</span>
+          <small>e-mail</small>
+          <b>anacl.pmagalhaes@gmail.com</b>
+        </a>
+        <a class="contact" href="tel:+5511966418183">
+          <span class="ico">☎</span>
+          <small>telefone</small>
+          <b>(11) 96641-8183</b>
+        </a>
+        <a class="contact" href="https://www.linkedin.com/in/anaclmagalhaes" target="_blank" rel="noopener noreferrer">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>
+          <small>linkedin</small>
+          <b>linkedin.com/in/anaclmagalhaes</b>
+        </a>
+        <a class="contact" href="https://github.com/anapmagalhaess" target="_blank" rel="noopener noreferrer">
+          <span class="ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span>
+          <small>github</small>
+          <b>github.com/anapmagalhaess</b>
+        </a>
+      </div>
+      <button id="cv" class="btn" type="button">baixar currículo ↓</button>
+      <p id="cvmsg" role="status"></p>
+    </div>
+  </section>
+
+  <footer>© 2026 Ana Magalhães ✦ feito com carinho</footer>
+
+  <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Certificado ampliado" hidden>
+    <button type="button" class="lbclose" id="lbclose" aria-label="Fechar certificado">✕</button>
+    <img id="lbimg" alt="">
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastmsg"></span><i class="bar"></i>
+  </div>
+</body>
+</html>
