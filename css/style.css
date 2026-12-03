@@ -1488,6 +1488,15 @@ button.btn {
 .deco-cert-2 { top: 110px; right: 14%; width: 34px; color: var(--rose); animation-delay: -2s; }
 .deco-cert-3 { bottom: 50px; left: 7%; width: 30px; color: var(--yellow); animation-delay: -1s; }
 
+@media (min-width: 320px) and (max-width: 1500px) {
+  .deco-cert-1 {
+    top: 24px;
+    right: 24px;
+    left: auto;
+    width: 24px;
+  }
+}
+
 /* Projetos (#projetos) */
 .soon {
   text-align: center;
