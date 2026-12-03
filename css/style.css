@@ -1503,10 +1503,14 @@ button.btn {
 
 .projs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 30px;
   margin: 34px 0 40px;
   text-align: left;
+}
+
+#projetos .wrap {
+  max-width: 1485px;
 }
 
 .proj {
@@ -1618,7 +1622,7 @@ button.btn {
 
 .proj h3 {
   font-size: 1.25rem;
-  margin: 14px 8px 4px;
+  margin: 14px 8px 12px;
 }
 
 .proj p {
@@ -2213,6 +2217,12 @@ footer {
   }
 }
 
+@media (max-width: 1000px) {
+  .projs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 760px) {
   .about {
     grid-template-columns: 1fr;
@@ -2224,6 +2234,10 @@ footer {
 }
 
 @media (max-width: 520px) {
+  .projs {
+    grid-template-columns: 1fr;
+  }
+
   section {
     padding-right: 16px;
     padding-left: 16px;
