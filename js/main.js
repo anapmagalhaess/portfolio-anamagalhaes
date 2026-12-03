@@ -364,14 +364,14 @@ function initMobileMenu() {
   }
 }
 
-// Remove a prévia quebrada para que o fallback ilustrado pelo CSS fique visível.
+// Mostra o skeleton durante o carregamento das prévias e remove imagens quebradas.
 function initProjectImageFallbacks() {
-  document.querySelectorAll('.shot img').forEach((img) => {
-    const shot = img.closest('.shot');
-    if (!shot) return;
+  document.querySelectorAll('.shot img, .cert .zoom .thumb').forEach((img) => {
+    const preview = img.closest('.shot, .cert .zoom');
+    if (!preview) return;
 
-    shot.classList.add('is-loading');
-    const finishLoading = () => shot.classList.remove('is-loading');
+    preview.classList.add('is-loading');
+    const finishLoading = () => preview.classList.remove('is-loading');
     img.addEventListener('load', finishLoading, { once: true });
     img.addEventListener('error', () => {
       img.remove();

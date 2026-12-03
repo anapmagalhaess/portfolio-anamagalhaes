@@ -1594,15 +1594,21 @@ button.btn {
   background: linear-gradient(135deg, #f3dce3, #f8e9dd 48%, #ecd5dd);
 }
 
+.cert .zoom.is-loading {
+  background: linear-gradient(135deg, #f3dce3, #f8e9dd 48%, #ecd5dd);
+}
+
 .shot.is-loading > :not(img) {
   visibility: hidden;
 }
 
-.shot.is-loading img {
+.shot.is-loading img,
+.cert .zoom.is-loading .thumb {
   opacity: 0;
 }
 
-.shot.is-loading::after {
+.shot.is-loading::after,
+.cert .zoom.is-loading::after {
   content: "";
   position: absolute;
   inset: 0;
