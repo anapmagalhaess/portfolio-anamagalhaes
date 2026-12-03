@@ -8,6 +8,8 @@
   --hot-text-on-light: #A73B58;
   --hot-action: #A73B58;
   --yellow: #F3D98F;
+  --focus-ring: #fff;
+  --focus-contrast: #000;
   --rose-footer: #A3445A;
   --bg: #FFF8EC;
   --bg2: #F8EBD4;
@@ -297,14 +299,6 @@ header.nav button {
   -webkit-backdrop-filter: blur(10px);
   cursor: pointer;
   transition: 0.25s;
-}
-
-.menu-toggle:focus-visible,
-.nav-links a:focus-visible,
-#theme:focus-visible {
-  /* foco (tab) */
-  outline: 3px solid var(--yellow);
-  outline-offset: 3px;
 }
 
 header.nav .nav-links a[aria-current="location"]::after {
@@ -895,11 +889,6 @@ button.btn {
   box-shadow: 0 6px 0 rgba(207, 116, 134, 0.32);
 }
 
-.support-button:focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 3px;
-}
-
 .support-button.is-supported {
   background: #A73B58;
   color: #fff;
@@ -1372,11 +1361,6 @@ button.btn {
 .cert .zoom:focus-visible .thumb {
   filter: brightness(1.06);
   transform: scale(1.04);
-}
-
-.cert .zoom:focus-visible {
-  outline: 3px solid var(--hot);
-  outline-offset: 3px;
 }
 
 .zoomhint {
@@ -2321,4 +2305,11 @@ footer {
   .flip {
     transition: none;
   }
+}
+
+:is(a, button, input, select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible,
+:is(a, button, input, select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible:hover {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--focus-contrast);
 }
