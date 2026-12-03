@@ -2265,6 +2265,21 @@ footer {
 @media (max-width: 520px) {
   .projs {
     grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 380px;
+    gap: 22px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .proj {
+    width: 100%;
+    min-width: 0;
+    transform: none;
+  }
+
+  .proj:hover {
+    transform: none;
   }
 
   section {
@@ -2302,6 +2317,37 @@ footer {
 
   .contacts {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  section {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .proj {
+    padding: 10px 10px 16px;
+  }
+
+  .shot {
+    padding: 10px;
+  }
+
+  .proj h3 {
+    font-size: 1.12rem;
+    margin-right: 6px;
+    margin-left: 6px;
+  }
+
+  .proj p {
+    margin-right: 6px;
+    margin-left: 6px;
+  }
+
+  .proj .visit {
+    margin-right: 6px;
+    margin-left: 6px;
   }
 }
 
