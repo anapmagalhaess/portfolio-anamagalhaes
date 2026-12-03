@@ -1351,18 +1351,20 @@ button.btn {
   border: 0;
   background: none;
   border-radius: 8px;
+  overflow: hidden;
   margin: 0 0 14px;
   line-height: 0;
 }
 
 .cert .zoom .thumb {
   margin: 0;
-  transition: filter 0.25s;
+  transition: filter 0.25s, transform 0.25s ease;
 }
 
 .cert .zoom:hover .thumb,
 .cert .zoom:focus-visible .thumb {
   filter: brightness(1.06);
+  transform: scale(1.04);
 }
 
 .cert .zoom:focus-visible {

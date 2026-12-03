@@ -364,7 +364,60 @@ function initMobileMenu() {
   }
 }
 
-// Copia o código da credencial dos certificados e exibe o toast q confirma
+// Remove a prévia quebrada para que o fallback ilustrado pelo CSS fique visível.
+function initProjectImageFallbacks() {
+  document.querySelectorAll('.shot img').forEach((img) => {
+    const shot = img.closest('.shot');
+    if (!shot) return;
+
+    shot.classList.add('is-loading');
+    const finishLoading = () => shot.classList.remove('is-loading');
+    img.addEventListener('load', finishLoading, { once: true });
+    img.addEventListener('error', () => {
+      img.remove();
+      finishLoading();
+    }, { once: true });
+
+    if (img.complete) {
+      if (img.naturalWidth === 0) img.remove();
+      finishLoading();
+    }
+  });
+}
+
+// Configura flip por clique/teclado e inclinação do ponteiro para os pins do mural.
+function initMuralPins() {
+  const reduceMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.pin').forEach((pin) => {
+    const tilt = pin.querySelector('.tilt');
+    function flip() {
+      const isFlipped = pin.classList.toggle('on');
+      pin.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
+    }
+
+    pin.addEventListener('click', flip);
+    pin.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        flip();
+      }
+    });
+
+    if (reduceMotion || !tilt) return;
+    pin.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      const rect = pin.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      tilt.style.transform = `rotateY(${(x * 18).toFixed(1)}deg) rotateX(${(-y * 18).toFixed(1)}deg)`;
+    });
+    pin.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
+  });
+}
+
+// Copia o código da credencial dos certificados e exibe o toast de confirmação.
 
 function initCertificateCopy() {
   const toast = document.getElementById('toast');
