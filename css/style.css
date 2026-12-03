@@ -23,6 +23,7 @@
 
 /* Tema escuro */
 @media (prefers-color-scheme: dark) {
+  /* segue tema do sistema enquanto nenhuma escolha manual estiver definida */
   :root:not([data-theme="light"]) {
     --bg: #2b1a1c;
     --bg2: #3a2326;
@@ -47,6 +48,7 @@
 }
 
 :root[data-theme="dark"] {
+  /* a escolha manual do botão prevalece sobre a configuração do sistema */
   --bg: #2b1a1c;
   --bg2: #3a2326;
   --ink: #FBE9EE;
@@ -70,6 +72,7 @@
 
 /* Base, Tipografia e Cursor */
 html {
+  /* Respeita a área segura do dispositivo e suaviza os links de navegação interna */
   scroll-padding-top: env(safe-area-inset-top, 0px);
   scroll-behavior: smooth;
 }
@@ -86,6 +89,7 @@ body {
   color: var(--ink);
   font-family: 'Nunito', system-ui, sans-serif;
   line-height: 1.65;
+  /* evita que decorações fora da tela criem rolagem horizontal */
   overflow-x: clip;
 }
 
@@ -97,7 +101,7 @@ h2 {
   line-height: 1.1;
 }
 
-/* Títulos internos de cards, certificados e trajetória */
+/* titulos internos de cards, certificados e trajetória */
 h3 {
   font-family: 'Russo One', 'Baloo 2', 'Nunito', sans-serif;
   font-weight: 400;
@@ -107,6 +111,7 @@ h3 {
 
 html,
 body {
+  /* cursor decorativo em svg embutido */
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg transform='translate(19.4 17.4) scale(.4)'%3E%3Cg fill='%233E2723' stroke='%233E2723' stroke-width='5' stroke-linejoin='round'%3E%3Ccircle cx='24' cy='13' r='8.5'/%3E%3Ccircle cx='34.5' cy='20.6' r='8.5'/%3E%3Ccircle cx='30.5' cy='32.9' r='8.5'/%3E%3Ccircle cx='17.5' cy='32.9' r='8.5'/%3E%3Ccircle cx='13.5' cy='20.6' r='8.5'/%3E%3Ccircle cx='24' cy='24' r='9'/%3E%3C/g%3E%3Cg fill='%23FFF3F6'%3E%3Ccircle cx='24' cy='13' r='8.5'/%3E%3Ccircle cx='34.5' cy='20.6' r='8.5'/%3E%3Ccircle cx='30.5' cy='32.9' r='8.5'/%3E%3Ccircle cx='17.5' cy='32.9' r='8.5'/%3E%3Ccircle cx='13.5' cy='20.6' r='8.5'/%3E%3Ccircle cx='24' cy='24' r='9'/%3E%3C/g%3E%3C/g%3E%3Cpath d='M2 2V28L8.500 22.500 13 32 17.500 30 13 20.500H21.500z' fill='%23F28DA6' stroke='%233E2723' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M4.800 8V19' stroke='%23fff' stroke-width='1.4' stroke-linecap='round' opacity='.75' fill='none'/%3E%3C/svg%3E") 2 2, auto;
 }
 
@@ -126,6 +131,7 @@ header.nav button,
 }
 
 .scroll-progress {
+  /* barra fixa no topo com o preenchimento interno q acompanha a posição de rolagem */
   position: fixed;
   inset: 0 0 auto;
   z-index: 30;
@@ -141,12 +147,14 @@ header.nav button,
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, #7F1D3D, #C42F5A 58%, #F0B34A);
+  /* começa vazia e cresce da esquerda quando o js altera a escala. */
   transform: scaleX(0);
   transform-origin: left center;
 }
 
-/* Decorações do bg e Animações*/
+/* decorações do bg e animações*/
 .grid {
+  /* grade decorativa com mascara radial para suavizar bordas */
   position: absolute;
   z-index: 0;
   inset: 0;
@@ -160,6 +168,7 @@ header.nav button,
 }
 
 .orb {
+  /* orbes desfocadas decorativas */
   position: absolute;
   z-index: 0;
   border-radius: 50%;
@@ -169,6 +178,7 @@ header.nav button,
   animation: float 14s ease-in-out infinite;
 }
 
+// decoracaozinhas do bg
 .o1 {
   width: 380px;
   height: 380px;
@@ -227,10 +237,9 @@ header.nav button,
   pointer-events: none;
 }
 
-/* ==========================================================================
-   Navegação
-   ========================================================================== */
+/* Navbar */
 header.nav {
+  /* mantem a navegação fixa na pagina toda*/
   position: fixed;
   top: 0;
   left: 0;
@@ -293,6 +302,7 @@ header.nav button {
 .menu-toggle:focus-visible,
 .nav-links a:focus-visible,
 #theme:focus-visible {
+  /* foco (tab) */
   outline: 3px solid var(--yellow);
   outline-offset: 3px;
 }
@@ -320,14 +330,14 @@ header.nav .nav-links a[aria-current="location"]::after {
 
 html.menu-open,
 html.menu-open body {
+  /* impede a página de rolar com menu hamburger aberto */
   overflow: hidden;
   overscroll-behavior: none;
 }
 
-/* ==========================================================================
-   Hero (#inicio)
-   ========================================================================== */
+/* Hero (#inicio) */
 .hero {
+  /* primeira tela em sticky */
   position: sticky;
   top: 0;
   z-index: 1;
@@ -349,6 +359,7 @@ html.menu-open body {
 }
 
 .hero-content {
+  /* variáveis de recuo são atualizadas pelo js conforme a página rola */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -358,6 +369,7 @@ html.menu-open body {
 }
 
 .avatar {
+  /* area responsiva que centraliza a img sem deformacoes */
   position: relative;
   width: min(370px, 78vw);
   aspect-ratio: 1;
@@ -386,6 +398,8 @@ html.menu-open body {
   object-fit: contain;
   display: block;
 }
+
+/* animacaozinha em interacao do hover da caricatura */
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .avatar:hover img {
@@ -503,10 +517,9 @@ html.menu-open body {
 .dot-hero-4 { width: 7px; height: 7px; bottom: 12%; left: 40%; }
 .dot-hero-5 { width: 9px; height: 9px; top: 18%; right: 6%; }
 
-/* ==========================================================================
-   Seções Compartilhadas
-   ========================================================================== */
+/* Seções Compartilhadas */
 section {
+  /* seções sticky se sobrepõem gradualmente, como cartões empilhados */
   position: sticky;
   top: 0;
   min-height: 100vh;
@@ -520,9 +533,10 @@ section {
   box-shadow: 0 -26px 65px rgba(62, 39, 35, 0.16);
 }
 
-/* Essas duas seções mantêm a altura natural do conteúdo. */
+/* essas 2 seções mantêm a altura natural do conteúdo. */
 #certificados,
 #projetos {
+  /* permite que estas seções acompanhem a altura real do conteúdo */
   min-height: auto;
 }
 
@@ -543,8 +557,10 @@ section {
 #certificados { z-index: 5; }
 #projetos { z-index: 6; }
 #contato { z-index: 7; }
+/* valores crescentes controlam qual seção fica na frente durante o empilhamento em layers. */
 
 .wrap {
+  /* centraliza o conteúdo e recebe os mesmos efeitos de recuo da seção. */
   width: 100%;
   max-width: 980px;
   margin: 0 auto;
@@ -565,6 +581,7 @@ section {
 }
 
 .tag {
+  /* tag que etiqueta cada seção*/
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -673,6 +690,7 @@ button.btn {
 }
 
 :root.js-ready .reveal:not(.in) {
+  /* só esconde itens quando o js está ativo, sem ele, ficam visíveis */
   opacity: 0;
   translate: 0 28px;
 }
@@ -692,9 +710,7 @@ button.btn {
   }
 }
 
-/* ==========================================================================
-   Sobre (#sobre)
-   ========================================================================== */
+/* Sobre (#sobre) */
 .dots {
   position: absolute;
   z-index: 0;
@@ -708,6 +724,7 @@ button.btn {
 }
 
 .about {
+  /* divide apresentação e foto em duas colunas até a regra responsiva as empilhar */
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 36px;
@@ -989,6 +1006,7 @@ button.btn {
   margin-top: 12px;
 }
 
+/*responsividade (tablet)*/
 @media (min-width: 761px) {
   #sobre {
     padding: clamp(44px, 7vh, 64px) 20px clamp(30px, 4vh, 40px);
@@ -1076,9 +1094,7 @@ button.btn {
 .stk-star-1 { --r: 12deg; color: #F3D98F; right: 41%; top: -24px; width: 42px; }
 .stk-star-2 { --r: -14deg; color: #CF7486; left: -34px; right: auto; top: 48%; bottom: auto; width: 34px; }
 
-/* ==========================================================================
-   Formação (#formacao)
-   ========================================================================== */
+/* Formação (#formacao) */
 .check {
   --paper: #fff;
   background-color: var(--bg2);
@@ -1111,6 +1127,7 @@ button.btn {
 }
 
 .timeline {
+  /* linha do tempo */
   position: relative;
   margin-top: 22px;
   padding-left: 44px;
@@ -1183,15 +1200,14 @@ button.btn {
 .dot-formacao-1 { width: 8px; height: 8px; top: 22%; left: 8%; background: var(--yellow); }
 .dot-formacao-2 { width: 7px; height: 7px; bottom: 20%; left: 12%; }
 
-/* ==========================================================================
-   Certificados (#certificados)
-   ========================================================================== */
+/* Certificados (#certificados) */
 #certificados {
   background-image: linear-gradient(rgba(207, 116, 134, 0.1) 1px, transparent 1px),
     linear-gradient(90deg, rgba(207, 116, 134, 0.1) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
+/* Tema dark */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) #certificados {
     background-image: linear-gradient(rgba(244, 201, 214, 0.08) 1px, transparent 1px),
@@ -1209,6 +1225,7 @@ button.btn {
 }
 
 .certs {
+  /* grade de certificados, reduz as colunas conforme a largura disponível */
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 40px 30px;
@@ -1325,6 +1342,7 @@ button.btn {
 }
 
 .cert .zoom {
+  /* a miniatura funciona como meio para abrir o certificado ampliado */
   position: relative;
   z-index: 2;
   display: block;
@@ -1469,9 +1487,7 @@ button.btn {
 .deco-cert-2 { top: 110px; right: 14%; width: 34px; color: var(--rose); animation-delay: -2s; }
 .deco-cert-3 { bottom: 50px; left: 7%; width: 30px; color: var(--yellow); animation-delay: -1s; }
 
-/* ==========================================================================
-   Projetos (#projetos)
-   ========================================================================== */
+/* Projetos (#projetos) */
 .soon {
   text-align: center;
   background: var(--bg2);
@@ -1568,6 +1584,7 @@ button.btn {
 }
 
 .shot.is-loading {
+  /* skeleton loader */
   background: linear-gradient(135deg, #f3dce3, #f8e9dd 48%, #ecd5dd);
 }
 
@@ -1617,6 +1634,7 @@ button.btn {
 }
 
 /* Prévias fallback dos projetos */
+/* Classes shot-* desenham miniaturas com HTML e CSS se a imagem não carregar. */
 .shot-label {
   font-size: 0.7rem;
   letter-spacing: 0.12em;
@@ -1826,9 +1844,7 @@ button.btn {
 .deco-proj-1 { top: 60px; left: 18%; width: 30px; color: var(--yellow); }
 .deco-proj-2 { top: 90px; right: 16%; width: 22px; color: var(--hot); }
 
-/* ==========================================================================
-   Contato (#contato)
-   ========================================================================== */
+/* Contato (#contato) */
 .interest-card {
   max-width: 640px;
   margin: 28px auto 0;
@@ -1930,9 +1946,7 @@ button.btn {
 .deco-contato-2 { bottom: 60px; left: 12%; width: 36px; color: var(--rose); animation-delay: -2s; }
 .deco-contato-3 { top: 45%; left: 6%; width: 20px; color: var(--hot); animation-delay: -1s; }
 
-/* ==========================================================================
-   Footer
-   ========================================================================== */
+/* Footer */
 footer {
   --fbase: var(--rose-footer);
   --ftext: #FFF1DC;
@@ -1961,9 +1975,7 @@ footer {
   box-shadow: 0 -20px 55px rgba(0, 0, 0, 0.5);
 }
 
-/* ==========================================================================
-   Toast e Lightbox
-   ========================================================================== */
+/* Toast e Lightbox */
 .toast {
   position: fixed;
   right: 18px;
@@ -2017,6 +2029,7 @@ footer {
 }
 
 .lightbox {
+  /* Camada de tela inteira que centraliza a imagem ampliada do certificado. */
   position: fixed;
   inset: 0;
   z-index: 70;
@@ -2074,10 +2087,9 @@ footer {
   }
 }
 
-/* ==========================================================================
-   Responsividade e Acessibilidade
-   ========================================================================== */
+/* Responsividade e Acessibilidade */
 @media (max-width: 1200px) {
+  /* Em telas menores, transforma a navegação horizontal em menu hamburger */
   header.nav {
     align-items: center;
     justify-content: flex-end;
@@ -2126,6 +2138,7 @@ footer {
   }
 
   header.nav .nav-links {
+    /* Painel do menu fica oculto e sem interação até a classe is-open ser aplicada */
     position: fixed;
     top: calc(env(safe-area-inset-top, 0px) + 66px);
     right: clamp(12px, 3vw, 28px);
@@ -2182,6 +2195,7 @@ footer {
   }
 
   .nav-backdrop {
+    /* Fundo escurecido fecha o menu ao receber clique fora do painel */
     position: fixed;
     inset: 0;
     z-index: 19;
@@ -2247,6 +2261,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* respeita a preferência de acessibilidade desativando transições e animações. */
   html {
     scroll-behavior: auto;
   }
