@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Variáveis e Tema
-   ========================================================================== */
+/* Paleta de Cores */
 :root {
   --brown: #3E2723;
   --rose: #CF7486;
@@ -23,6 +21,7 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* Tema escuro */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #2b1a1c;
@@ -69,9 +68,7 @@
   opacity: 0.12;
 }
 
-/* ==========================================================================
-   Base, Tipografia e Cursores
-   ========================================================================== */
+/* Base, Tipografia e Cursor */
 html {
   scroll-padding-top: env(safe-area-inset-top, 0px);
   scroll-behavior: smooth;
@@ -148,9 +145,7 @@ header.nav button,
   transform-origin: left center;
 }
 
-/* ==========================================================================
-   Decorações de Fundo e Animações
-   ========================================================================== */
+/* Decorações do bg e Animações*/
 .grid {
   position: absolute;
   z-index: 0;

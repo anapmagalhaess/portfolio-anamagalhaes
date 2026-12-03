@@ -1,9 +1,7 @@
-/**
- * Configuração pública do Supabase usada pelo navegador.
- * Substitua os valores de exemplo pela Project URL e publishable/anon key.
- * Nunca coloque a secret key ou service_role key neste arquivo.
- */
+// Configuração pública do Supabase usada pelo navegador.
 window.SUPABASE_CONFIG = {
+  // url do projeto usado para criar o cliente no navegador
   url: 'https://ootdkhcdkpuzeiqrwbdh.supabase.co',
+  // chave
   publishableKey: 'sb_publishable_XUFrk2Jg0LO3rAD1BErjcQ_jcqMiOSa',
 };

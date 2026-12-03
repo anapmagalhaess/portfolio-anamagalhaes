@@ -1,10 +1,11 @@
+// Marca que o JavaScript carregou. O css usa a classe para ativar efeitos que dependem dele.
 document.documentElement.classList.add('js-ready');
 
-/**
- * Configura o empilhamento fixo (sticky) de todas as seções ao scroll,
- * o efeito de afastamento progressivo ao serem cobertas e a navegação suave.
- */
+/* Configura o empilhamento fixo (sticky) de todas as seções ao scroll,
+    o efeito de afastamento progressivo ao serem cobertas e a navegação suave.
+*/
 function initStickySections() {
+  // Considera o início e todas as seções diretas do body para calcular suas posições na página.
   const sections = Array.from(document.querySelectorAll('.hero, body > section'));
   if (!sections.length) return;
 
@@ -12,6 +13,7 @@ function initStickySections() {
   const progressFill = document.querySelector('.scroll-progress__fill');
   const navLinks = Array.from(document.querySelectorAll('header.nav a[href^="#"]'));
   const motionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Guarda medidas reutilizadas em cada scroll, evitando medir o layout continuamente.
   let metrics = [];
   let footerTop = 0;
   let rafId = 0;
@@ -22,6 +24,7 @@ function initStickySections() {
   }
 
   function measureLayout() {
+    // As seções são empilhadas a partir do padding superior do documento.
     const vh = window.innerHeight || document.documentElement.clientHeight;
     const reduce = isReducedMotion();
     let acc = parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0;
@@ -59,6 +62,7 @@ function initStickySections() {
     const y = window.scrollY || window.pageYOffset || 0;
     const vh = window.innerHeight || document.documentElement.clientHeight;
     const reduce = isReducedMotion();
+    // Atualiza a barra de progresso usando a fração da página já percorrida.
     if (progressFill) {
       const scrollableHeight = document.documentElement.scrollHeight - vh;
       const progress = scrollableHeight > 0 ? Math.min(1, Math.max(0, y / scrollableHeight)) : 0;
@@ -66,6 +70,7 @@ function initStickySections() {
     }
 
     let activeId = metrics[0] ? metrics[0].id : '';
+    // A seção ativa é a última no qual topo passou por uma linha a 35% da tela.
     const focusLine = y + vh * 0.35;
 
     metrics.forEach((item, index) => {
@@ -104,6 +109,7 @@ function initStickySections() {
   }
 
   function scheduleUpdate() {
+    // Agrupa eventos de scroll no próximo frame para evitar várias atualizações por quadro
     if (!rafId) {
       rafId = window.requestAnimationFrame(updateScrollEffects);
     }
@@ -113,13 +119,14 @@ function initStickySections() {
     const target = metrics.find((item) => item.id === id);
     if (!target) return;
 
+    // O início sempre aponta para o topo do site, as outras seções usam a posição medida
     window.scrollTo({
       top: id === 'inicio' ? 0 : target.top,
       behavior: isReducedMotion() ? 'auto' : 'smooth',
     });
   }
 
-  /** Repete a rolagem direta do ARGOS entre seções que cabem na viewport. */
+  // Rolagem transicionada entre seções que cabem na viewport
   function handleWheel(event) {
     if (document.documentElement.classList.contains('menu-open')) {
       if (!(event.target instanceof Element) || !event.target.closest('.nav-links')) {
@@ -130,6 +137,7 @@ function initStickySections() {
 
     if (event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
 
+    // Evita que um único gesto do trackpad/roda dispare saltos consecutivos.
     const now = Date.now();
     if (now < travellingUntil) {
       event.preventDefault();
@@ -173,6 +181,7 @@ function initStickySections() {
       const id = href.slice(1);
       if (!metrics.some((item) => item.id === id)) return;
 
+      // Intercepta apenas links para seções conhecidas e mantém o hash da URL atualizado.
       event.preventDefault();
       scrollToSection(id);
       if (window.history && window.history.replaceState) {
@@ -214,10 +223,9 @@ function initStickySections() {
   updateScrollEffects();
 }
 
-/**
- * Revela elementos ao longo das seções com efeito escalonado conforme entram na viewport.
- */
+/* Revela elementos ao longo das seções com efeito escalonado conforme entram na vp */
 function initScrollReveal() {
+  // Cada grupo define os elementos animados e o intervalo entre as entradas em sequência.
   const revealGroups = [
     { selector: '.about > div:first-of-type > *', step: 65 },
     { selector: '.about .polaroid', step: 0, base: 140 },
@@ -255,6 +263,7 @@ function initScrollReveal() {
     !('IntersectionObserver' in window) ||
     (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   ) {
+    // Sem observador ou com movimento reduzido, deixa tudo visível sem animação.
     elements.forEach((el) => el.classList.add('in'));
     return;
   }
@@ -263,6 +272,7 @@ function initScrollReveal() {
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
+          // A animação acontece uma vez, depois o observador não precisa acompanhar o elemento
           entry.target.classList.add('in');
           observer.unobserve(entry.target);
         }
@@ -289,15 +299,14 @@ function initScrollReveal() {
   revealVisibleFallback();
 }
 
-/**
- * Alterna o tema claro/escuro pelo botão da barra de navegação.
- */
+// Alterna o tema pelo botão da nav
 function initThemeToggle() {
   const root = document.documentElement;
   const button = document.getElementById('theme');
   if (!button) return;
 
   button.addEventListener('click', () => {
+    // Usa o tema atual explícito ou, antes da primeira troca, a preferência do sistema
     const isDark = root.dataset.theme
       ? root.dataset.theme === 'dark'
       : window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -305,7 +314,7 @@ function initThemeToggle() {
   });
 }
 
-/** Abre o menu responsivo, bloqueia a página e preserva o foco do teclado. */
+/** Abre o menu hamburger, bloqueia a página e preserva o foco do teclado */
 function initMobileMenu() {
   const root = document.documentElement;
   const header = document.querySelector('header.nav');
@@ -316,25 +325,6 @@ function initMobileMenu() {
 
   const mobileQuery = window.matchMedia('(max-width: 1200px)');
   const menuLinks = Array.from(menu.querySelectorAll('a[href^="#"]'));
-
-  function setMenuOpen(isOpen, restoreFocus = false) {
-    const shouldOpen = isOpen && mobileQuery.matches;
-    header.classList.toggle('is-open', shouldOpen);
-    root.classList.toggle('menu-open', shouldOpen);
-    toggle.setAttribute('aria-expanded', String(shouldOpen));
-    toggle.setAttribute(
-      'aria-label',
-      shouldOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'
-    );
-    backdrop.hidden = !shouldOpen;
-
-    if (shouldOpen) {
-      const firstLink = menuLinks[0];
-      if (firstLink) firstLink.focus({ preventScroll: true });
-    } else if (restoreFocus) {
-      toggle.focus({ preventScroll: true });
-    }
-  }
 
   toggle.addEventListener('click', () => {
     setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true', true);
@@ -351,6 +341,7 @@ function initMobileMenu() {
       setMenuOpen(false, true);
     } else if (event.key === 'Tab') {
       const focusable = [toggle, ...menuLinks, document.getElementById('theme')].filter(Boolean);
+      // mantem o foco dentro do menu quando a navegação por tab alcança o final
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) {
@@ -373,77 +364,8 @@ function initMobileMenu() {
   }
 }
 
-/**
- * Remove imagens de prévia dos projetos caso falhem ao carregar,
- * mantendo visível a prévia ilustrativa em HTML/CSS.
- */
-function initProjectImageFallbacks() {
-  document.querySelectorAll('.shot img').forEach((img) => {
-    const shot = img.closest('.shot');
-    if (!shot) return;
+// Copia o código da credencial dos certificados e exibe o toast q confirma
 
-    shot.classList.add('is-loading');
-
-    const finishLoading = () => shot.classList.remove('is-loading');
-    img.addEventListener('load', finishLoading, { once: true });
-    img.addEventListener('error', () => {
-      img.remove();
-      finishLoading();
-    }, { once: true });
-
-    if (img.complete) {
-      if (img.naturalWidth === 0) {
-        img.remove();
-        finishLoading();
-      } else {
-        finishLoading();
-      }
-    }
-  });
-}
-
-/**
- * Configura os pins interativos do mural (clique/teclado para virar e inclinação 3D).
- */
-function initMuralPins() {
-  const reduceMotion =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  document.querySelectorAll('.pin').forEach((pin) => {
-    const tilt = pin.querySelector('.tilt');
-
-    function flip() {
-      const isFlipped = pin.classList.toggle('on');
-      pin.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
-    }
-
-    pin.addEventListener('click', flip);
-    pin.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        flip();
-      }
-    });
-
-    if (reduceMotion || !tilt) return;
-
-    pin.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'touch') return;
-      const rect = pin.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      tilt.style.transform = `rotateY(${(x * 18).toFixed(1)}deg) rotateX(${(-y * 18).toFixed(1)}deg)`;
-    });
-
-    pin.addEventListener('pointerleave', () => {
-      tilt.style.transform = '';
-    });
-  });
-}
-
-/**
- * Copia o código da credencial dos certificados e exibe o toast de confirmação.
- */
 function initCertificateCopy() {
   const toast = document.getElementById('toast');
   const msgEl = document.getElementById('toastmsg');
@@ -456,6 +378,7 @@ function initCertificateCopy() {
   toast.style.setProperty('--d', `${duration}ms`);
 
   function showToast(text, ok) {
+    // Reinicia a barra e o temporizador para cada nova confirmação.
     msgEl.textContent = '';
     if (ok) {
       const icon = document.createElement('b');
@@ -480,6 +403,7 @@ function initCertificateCopy() {
   }
 
   function fallbackCopy(text) {
+    // Método compatível com navegadores antigos ou páginas sem Clipboard API.
     const textarea = document.createElement('textarea');
     textarea.value = text;
     textarea.setAttribute('readonly', '');
@@ -499,6 +423,7 @@ function initCertificateCopy() {
   }
 
   function copyText(text) {
+    // Prefere a API moderna e usa a cópia alternativa se ela não estiver disponível ou falhar.
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text).then(
         () => true,
@@ -520,9 +445,8 @@ function initCertificateCopy() {
   });
 }
 
-/**
- * Controla o modal lightbox para ampliação dos certificados.
- */
+// Controla o modal para ampliação dos certificados.
+
 function initLightbox() {
   const lightbox = document.getElementById('lb');
   const image = document.getElementById('lbimg');
@@ -535,6 +459,7 @@ function initLightbox() {
     const thumb = trigger.querySelector('.thumb');
     if (!thumb) return;
 
+    // Guarda o elemento acionador para devolver o foco ao fechar a imagem ampliada.
     lastTrigger = trigger;
     image.src = thumb.src;
     image.alt = thumb.alt;
@@ -578,15 +503,14 @@ function initLightbox() {
   });
 }
 
-/**
- * Realiza o download do currículo em PDF.
- */
+// Realiza o download do cv em PDF
 function initCvDownload() {
   const button = document.getElementById('cv');
   const message = document.getElementById('cvmsg');
   if (!button || !message) return;
 
   button.addEventListener('click', () => {
+    // Cria um link temporário para solicitar ao navegador o download do PDF.
     message.textContent = '';
     try {
       const link = document.createElement('a');
@@ -602,6 +526,7 @@ function initCvDownload() {
   });
 }
 
+// Inicializa os recursos independentes depois que o script é carregado no fim do documento
 initMobileMenu();
 initStickySections();
 initScrollReveal();

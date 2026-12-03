@@ -1,4 +1,5 @@
 (() => {
+  // IIFE mantém variáveis e funções deste recurso fora do escopo global da página.
   const button = document.getElementById('profile-support-button');
   const countElement = document.getElementById('profile-support-count');
   const messageElement = document.getElementById('profile-support-message');
@@ -8,18 +9,20 @@
 
   if (!button || !countElement || !messageElement || !card) return;
 
+  // O cliente e a identidade anônima são preenchidos após a conexão com o Supabase
   let client;
   let userId = null;
   let isSupported = false;
   try {
     isSupported = localStorage.getItem(preferenceKey) === 'true';
   } catch {
-    // A preferência continua sendo consultada no Supabase se o storage estiver bloqueado.
+    // A preferência continua sendo consultada no Supabase se o storage estiver bloqueado
   }
   let count = 0;
   let busy = false;
 
   function render() {
+    // Reflete o estado atual no texto, contador e atributos acessíveis do botão
     button.setAttribute('aria-pressed', String(isSupported));
     button.classList.toggle('is-supported', isSupported);
     button.querySelector('.support-button-label').textContent = isSupported
@@ -36,6 +39,7 @@
   }
 
   async function refreshState() {
+    // Busca em paralelo o total público e se este navegador já deixou apoio
     if (!client || !userId) return;
 
     const [countResult, supportResult] = await Promise.all([
@@ -51,12 +55,13 @@
     try {
       localStorage.setItem(preferenceKey, String(isSupported));
     } catch {
-      // A linha da tabela continua sendo a fonte de verdade para a preferência.
+      // A linha da tabela continua sendo a fonte de verdade para a preferência
     }
     render();
   }
 
   async function initialize() {
+    // Sem credenciais válidas, informa o problema e evita inicializar uma conexão incompleta
     if (!window.supabase || !config || typeof config.url !== 'string' || typeof config.publishableKey !== 'string' || !/^https:\/\//.test(config.url) || config.url.includes('SEU-PROJETO') || config.publishableKey.includes('SUA_CHAVE')) {
       setMessage('O mural de estrelinha precisa ser configurado para funcionar.', true);
       countElement.textContent = '—';
@@ -71,6 +76,7 @@
       },
     });
 
+    // Reutiliza a sessão salva, se ainda não houver usuário, cria uma identidade anônima
     const { data: sessionData, error: sessionError } = await client.auth.getSession();
     if (sessionError) throw sessionError;
     let user = sessionData.session?.user;
@@ -87,17 +93,20 @@
     setMessage('Deixe uma estrelinha por aqui ♡');
     button.disabled = false;
 
+    // Atualiza o contador periodicamente apenas quando a aba está visível
     window.setInterval(() => {
       if (!document.hidden) refreshState().catch(() => {});
     }, 20000);
   }
 
   button.addEventListener('click', async () => {
+    // Evita operações duplicadas enquanto a atualização remota está em andamento
     if (!client || !userId || busy) return;
     busy = true;
     button.disabled = true;
 
     try {
+      // Alterna entre remover a estrela existente e inserir um novo para o usuário anônimo
       if (isSupported) {
         const { error } = await client.from('profile_supports').delete().eq('user_id', userId);
         if (error) throw error;
@@ -120,12 +129,14 @@
     } catch {
       setMessage('Não foi possível atualizar sua estrelinha agora. Tente novamente.', true);
     } finally {
+      // Reabilita o botão mesmo se a chamada ao Supabase falhar
       busy = false;
       button.disabled = false;
     }
   });
 
   button.addEventListener('animationend', () => button.classList.remove('is-celebrating'));
+  // Exibe um estado compreensível caso a inicialização ou a consulta inicial falhe
   initialize().catch(() => {
     setMessage('Não foi possível conectar ao mural agora. Tente novamente mais tarde.', true);
     countElement.textContent = '—';
