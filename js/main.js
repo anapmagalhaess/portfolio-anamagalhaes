@@ -315,6 +315,30 @@ function initThemeToggle() {
 }
 
 /** Abre o menu hamburger, bloqueia a página e preserva o foco do teclado */
+function setMenuOpen(isOpen, manageFocus = false) {
+  const root = document.documentElement;
+  const header = document.querySelector('header.nav');
+  const toggle = document.getElementById('menu-toggle');
+  const backdrop = document.getElementById('nav-backdrop');
+  const menu = document.getElementById('primary-navigation');
+  if (!header || !toggle || !backdrop || !menu) return;
+
+  header.classList.toggle('is-open', isOpen);
+  root.classList.toggle('menu-open', isOpen);
+  toggle.setAttribute('aria-expanded', String(isOpen));
+  toggle.setAttribute('aria-label', isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+  backdrop.hidden = !isOpen;
+
+  if (manageFocus) {
+    if (isOpen) {
+      const firstLink = menu.querySelector('a[href^="#"]');
+      if (firstLink) firstLink.focus();
+    } else {
+      toggle.focus();
+    }
+  }
+}
+
 function initMobileMenu() {
   const root = document.documentElement;
   const header = document.querySelector('header.nav');
