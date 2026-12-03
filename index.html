@@ -63,6 +63,26 @@
         <path d="M50 38 36 26 45 30 42 14 50 26 58 14 55 30 64 26z" fill="#7FB58A"/>
         <path d="M50 28V12" stroke="#7FB58A" stroke-width="4" stroke-linecap="round"/>
       </symbol>
+      <filter id="sticker-outline" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="0.018" result="expanded"/>
+        <feFlood flood-color="#fff" result="outline-color"/>
+        <feComposite in="outline-color" in2="expanded" operator="in" result="outline"/>
+        <feMerge result="sticker-art">
+          <feMergeNode in="outline"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+        <feDropShadow in="sticker-art" dx="0" dy="0.04" stdDeviation="0.035" flood-color="#3E2723" flood-opacity="0.3"/>
+      </filter>
+      <filter id="sticker-outline-small" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="0.04" result="expanded"/>
+        <feFlood flood-color="#fff" result="outline-color"/>
+        <feComposite in="outline-color" in2="expanded" operator="in" result="outline"/>
+        <feMerge result="sticker-art">
+          <feMergeNode in="outline"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+        <feDropShadow in="sticker-art" dx="0" dy="0.08" stdDeviation="0.06" flood-color="#3E2723" flood-opacity="0.3"/>
+      </filter>
     </defs>
   </svg>
 

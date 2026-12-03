@@ -1072,11 +1072,18 @@ button.btn {
   height: auto;
   transform: rotate(var(--r, 0deg));
   transition: transform 0.3s ease;
-  filter: drop-shadow(3px 0 0 #fff)
-    drop-shadow(-3px 0 0 #fff)
-    drop-shadow(0 3px 0 #fff)
-    drop-shadow(0 -3px 0 #fff)
-    drop-shadow(0 6px 6px rgba(62, 39, 35, 0.3));
+  filter: drop-shadow(0 6px 6px rgba(62, 39, 35, 0.3));
+}
+
+.stk-star-1,
+.stk-star-2 {
+  filter: url(#sticker-outline-small);
+}
+
+.stk-kitty,
+.stk-berry-1,
+.stk-berry-2 {
+  filter: url(#sticker-outline);
 }
 
 .stk:hover {
